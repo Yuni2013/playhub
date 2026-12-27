@@ -23,8 +23,8 @@
     .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff22}
     .count{margin-left:auto;color:var(--muted);font-size:13px}
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .card{min-height:176px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171c28,#10141c);display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,border-color .18s,background .18s}
-    .card:hover{transform:translateY(-3px);border-color:#655bb4;background:linear-gradient(145deg,#201d38,#111722)}
+    .card{color:inherit;text-decoration:none;min-height:176px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171c28,#10141c);display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,border-color .18s,background .18s}
+    .card:hover,.card:focus-visible{transform:translateY(-3px);border-color:#655bb4;background:linear-gradient(145deg,#201d38,#111722)}
     .card-top{display:flex;align-items:center;justify-content:space-between}
     .number{font-size:12px;color:#778197;letter-spacing:.12em}
     .symbol{width:38px;height:38px;border-radius:12px;background:#8b7cff20;color:#b8afff;display:grid;place-items:center;font-weight:800}
@@ -47,13 +47,13 @@
       <div class="count" id="count">7 GAMES</div>
     </div>
     <section class="grid" id="games" aria-label="게임 목록">
-      <article class="card" data-name="potato"><div class="card-top"><span class="number">GAME 01</span><span class="symbol">P</span></div><div><h2>Potato</h2><div class="status">게임 링크 연결 예정</div></div></article>
-      <article class="card" data-name="camera"><div class="card-top"><span class="number">GAME 02</span><span class="symbol">C</span></div><div><h2>Camera</h2><div class="status">게임 링크 연결 예정</div></div></article>
-      <article class="card" data-name="run"><div class="card-top"><span class="number">GAME 03</span><span class="symbol">R</span></div><div><h2>Run</h2><div class="status">게임 링크 연결 예정</div></div></article>
-      <article class="card" data-name="fire"><div class="card-top"><span class="number">GAME 04</span><span class="symbol">F</span></div><div><h2>Fire</h2><div class="status">게임 링크 연결 예정</div></div></article>
-      <article class="card" data-name="button"><div class="card-top"><span class="number">GAME 05</span><span class="symbol">B</span></div><div><h2>Button</h2><div class="status">게임 링크 연결 예정</div></div></article>
-      <article class="card" data-name="rogue"><div class="card-top"><span class="number">GAME 06</span><span class="symbol">R</span></div><div><h2>Rogue</h2><div class="status">게임 링크 연결 예정</div></div></article>
-      <article class="card" data-name="yacht"><div class="card-top"><span class="number">GAME 07</span><span class="symbol">Y</span></div><div><h2>Yacht</h2><div class="status">게임 링크 연결 예정</div></div></article>
+      <a class="card" href="https://yuni2013.github.io/potato/" target="_blank" rel="noopener noreferrer" data-name="potato" aria-label="potato 게임 실행"><div class="card-top"><span class="number">GAME 01</span><span class="symbol">P</span></div><div><h2>Potato</h2><div class="status">게임 실행하기</div></div></a>
+      <a class="card" href="https://yuni2013.github.io/camera/" target="_blank" rel="noopener noreferrer" data-name="camera" aria-label="camera 게임 실행"><div class="card-top"><span class="number">GAME 02</span><span class="symbol">C</span></div><div><h2>Camera</h2><div class="status">게임 실행하기</div></div></a>
+      <a class="card" href="https://yuni2013.github.io/run/" target="_blank" rel="noopener noreferrer" data-name="run" aria-label="run 게임 실행"><div class="card-top"><span class="number">GAME 03</span><span class="symbol">R</span></div><div><h2>Run</h2><div class="status">게임 실행하기</div></div></a>
+      <a class="card" href="https://yuni2013.github.io/fire/" target="_blank" rel="noopener noreferrer" data-name="fire" aria-label="fire 게임 실행"><div class="card-top"><span class="number">GAME 04</span><span class="symbol">F</span></div><div><h2>Fire</h2><div class="status">게임 실행하기</div></div></a>
+      <a class="card" href="https://yuni2013.github.io/button/" target="_blank" rel="noopener noreferrer" data-name="button" aria-label="button 게임 실행"><div class="card-top"><span class="number">GAME 05</span><span class="symbol">B</span></div><div><h2>Button</h2><div class="status">게임 실행하기</div></div></a>
+      <a class="card" href="https://yuni2013.github.io/rogue/" target="_blank" rel="noopener noreferrer" data-name="rogue" aria-label="rogue 게임 실행"><div class="card-top"><span class="number">GAME 06</span><span class="symbol">R</span></div><div><h2>Rogue</h2><div class="status">게임 실행하기</div></div></a>
+      <a class="card" href="https://yuni2013.github.io/yacht/" target="_blank" rel="noopener noreferrer" data-name="yacht" aria-label="yacht 게임 실행"><div class="card-top"><span class="number">GAME 07</span><span class="symbol">Y</span></div><div><h2>Yacht</h2><div class="status">게임 실행하기</div></div></a>
     </section>
     <p class="empty" id="empty">검색 결과가 없습니다.</p>
   </main>
