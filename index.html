@@ -3,77 +3,177 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b10">
-  <title>PLAYHUB — Your Games, One Place</title>
+  <meta name="theme-color" content="#090d14">
+  <meta name="description" content="PLAYHUB에서 다양한 웹 게임을 찾아 플레이하세요.">
+  <title>PLAYHUB — Game Library</title>
   <style>
-    :root{color-scheme:dark;--bg:#090b10;--panel:#11151e;--panel2:#171d29;--line:#252d3b;--text:#f4f6fb;--muted:#929bad;--accent:#8b7cff}
+    :root{color-scheme:dark;--bg:#090d14;--panel:#101722;--panel2:#151f2d;--line:#263448;--text:#f2f6fc;--muted:#91a0b5;--blue:#4d8dff;--blue2:#76a8ff}
     *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 50% -20%,#252044 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{padding:28px 0;border-bottom:1px solid #ffffff12}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{font-size:23px;font-weight:850;letter-spacing:.12em}.brand span{color:var(--accent)}
-    .tag{color:var(--muted);font-size:12px;letter-spacing:.16em}
-    main{padding:64px 0 80px}
-    .eyebrow{color:#a99fff;font-size:12px;font-weight:750;letter-spacing:.2em;text-transform:uppercase}
-    h1{font-size:clamp(36px,7vw,64px);line-height:1.04;letter-spacing:-.045em;margin:12px 0}
-    .intro{color:var(--muted);max-width:560px;margin:0 0 34px}
-    .toolbar{display:flex;gap:12px;align-items:center;margin:28px 0 22px}
-    .search{width:min(100%,360px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--text);font:inherit;outline:none}
-    .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff22}
-    .count{margin-left:auto;color:var(--muted);font-size:13px}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .card{color:inherit;text-decoration:none;min-height:176px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171c28,#10141c);display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,border-color .18s,background .18s}
-    .card:hover,.card:focus-visible{transform:translateY(-3px);border-color:#655bb4;background:linear-gradient(145deg,#201d38,#111722)}
-    .card-top{display:flex;align-items:center;justify-content:space-between}
-    .number{font-size:12px;color:#778197;letter-spacing:.12em}
-    .symbol{width:38px;height:38px;border-radius:12px;background:#8b7cff20;color:#b8afff;display:grid;place-items:center;font-weight:800}
-    h2{font-size:23px;margin:22px 0 4px;letter-spacing:-.02em}
-    .status{font-size:12px;color:var(--muted)}
-    .empty{display:none;color:var(--muted);padding:28px 4px}
-    footer{border-top:1px solid #ffffff12;padding:22px 0;color:#727d90;font-size:12px}
-    @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:48px 0 64px}}
-    @media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.grid{grid-template-columns:1fr}.card{min-height:150px}.toolbar{align-items:stretch}.count{display:none}}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 58% -25%,#1c3152 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .topbar{height:72px;position:sticky;top:0;z-index:10;background:#090d14eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+    .top-inner{width:min(1440px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center;gap:34px}
+    .brand{font-size:22px;font-weight:900;letter-spacing:.13em;white-space:nowrap}
+    .brand span{color:var(--blue)}
+    .top-links{display:flex;gap:26px;color:#aab6c8;font-size:13px;font-weight:700;letter-spacing:.06em}
+    .top-links a:first-child{color:#fff}
+    .top-search{margin-left:auto;width:min(310px,34vw);position:relative}
+    .top-search input{width:100%;height:40px;padding:0 14px 0 40px;border:1px solid var(--line);border-radius:10px;background:#111925;color:var(--text);outline:none}
+    .top-search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4d8dff20}
+    .search-icon{position:absolute;left:14px;top:8px;color:#7e8da3;font-size:17px}
+    .layout{width:min(1440px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:218px minmax(0,1fr);gap:34px}
+    aside{padding:34px 0;position:sticky;top:72px;height:calc(100vh - 72px);align-self:start;border-right:1px solid #ffffff10;padding-right:22px}
+    .side-label{margin:0 0 12px 10px;color:#718198;font-size:10px;font-weight:800;letter-spacing:.18em}
+    .side-nav{display:grid;gap:5px;margin-bottom:30px}
+    .filter{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#a6b3c5;text-align:left;cursor:pointer;font-size:13px}
+    .filter:hover{background:#ffffff09;color:#fff}
+    .filter.active{background:#4d8dff1c;color:#8db7ff;font-weight:750}
+    .filter .ico{width:18px;text-align:center;font-size:15px}
+    .side-note{margin:0 8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#101722;color:var(--muted);font-size:12px}
+    .side-note strong{display:block;color:#e6edf8;margin-bottom:5px;font-size:13px}
+    main{min-width:0;padding:34px 0 72px}
+    .hero{position:relative;overflow:hidden;min-height:228px;padding:34px 38px;border:1px solid #35517a;border-radius:18px;background:linear-gradient(110deg,#172b49 0%,#142238 52%,#211f43 100%);display:flex;align-items:center}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+    .hero:before{width:300px;height:300px;right:7%;top:-155px;border:1px solid #ffffff17;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff05}
+    .hero:after{width:190px;height:190px;right:13%;bottom:-135px;background:#4d8dff24;filter:blur(8px)}
+    .hero-content{position:relative;z-index:1;max-width:590px}
+    .eyebrow{color:#8eb7ff;font-size:11px;font-weight:850;letter-spacing:.2em}
+    h1{margin:10px 0 9px;font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.045em}
+    .hero p{margin:0;color:#b2c1d6;font-size:14px}
+    .hero-link{display:inline-flex;margin-top:22px;padding:9px 15px;border-radius:8px;background:var(--blue);color:white;font-size:12px;font-weight:800;transition:background .15s}
+    .hero-link:hover{background:#6ba2ff}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 17px}
+    .section-head h2{margin:0;font-size:21px;letter-spacing:-.025em}
+    .section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+    .game-count{color:#8190a5;font-size:12px;white-space:nowrap}
+    .mobile-filters{display:none;gap:8px;overflow:auto;padding:2px 0 12px}
+    .mobile-filters .filter{width:auto;white-space:nowrap;border:1px solid var(--line);padding:7px 12px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .card{min-width:0;min-height:188px;padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#141e2c,#101722);display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,border-color .18s,background .18s}
+    .card:hover,.card:focus-visible{transform:translateY(-3px);border-color:#477bc4;background:linear-gradient(145deg,#1a2a40,#111b29);outline:none}
+    .card-top{display:flex;justify-content:space-between;align-items:center}
+    .game-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:#4d8dff18;border:1px solid #4d8dff2b;color:#9fc1ff;font-size:21px;font-weight:850}
+    .game-no{color:#65758c;font-size:10px;font-weight:800;letter-spacing:.12em}
+    .card h3{margin:17px 0 3px;font-size:19px;letter-spacing:-.02em}
+    .card-desc{margin:0;color:#94a3b8;font-size:12px}
+    .card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+    .category{padding:4px 8px;border-radius:6px;background:#ffffff0b;color:#a9b8cc;font-size:10px}
+    .play{color:#82afff;font-size:11px;font-weight:800}
+    .empty{display:none;padding:28px 4px;color:var(--muted);font-size:13px}
+    footer{border-top:1px solid #ffffff12;color:#718096;font-size:11px;padding:20px 0}
+    @media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{gap:24px}.top-inner{gap:22px}}
+    @media(max-width:700px){.topbar{height:64px}.top-inner,.layout{width:calc(100% - 30px)}.top-links{display:none}.top-search{width:min(250px,55vw)}.layout{display:block}aside{display:none}main{padding:22px 0 52px}.hero{min-height:205px;padding:26px 22px}.hero:before{right:-100px}.mobile-filters{display:flex}.section-head{margin-top:23px}}
+    @media(max-width:440px){.brand{font-size:19px}.top-inner{gap:12px}.top-search input{height:37px;font-size:12px}.grid{grid-template-columns:1fr;gap:11px}.card{min-height:158px;padding:16px}.hero p{font-size:12px}.hero-link{margin-top:17px}}
   </style>
 </head>
 <body>
-  <header><div class="wrap top"><div class="brand">PLAY<span>HUB</span></div><div class="tag">YOUR GAMES, ONE PLACE.</div></div></header>
-  <main class="wrap">
-    <div class="eyebrow">GAME LIBRARY</div>
-    <h1>Find your next<br>game.</h1>
-    <p class="intro">내 게임을 한곳에서 모아보는 공간. 원하는 게임을 찾아 플레이해 보세요.</p>
-    <div class="toolbar">
-      <input id="search" class="search" type="search" placeholder="게임 검색..." aria-label="게임 검색">
-      <div class="count" id="count">7 GAMES</div>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#" aria-label="PLAYHUB 홈">PLAY<span>HUB</span></a>
+      <nav class="top-links" aria-label="주 메뉴"><a href="#games">LIBRARY</a><a href="#about">ABOUT</a></nav>
+      <label class="top-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="게임 검색..." aria-label="게임 검색"></label>
     </div>
-    <section class="grid" id="games" aria-label="게임 목록">
-      <a class="card" href="https://yuni2013.github.io/potato/" target="_blank" rel="noopener noreferrer" data-name="potato" aria-label="potato 게임 실행"><div class="card-top"><span class="number">GAME 01</span><span class="symbol">P</span></div><div><h2>Potato</h2><div class="status">게임 실행하기</div></div></a>
-      <a class="card" href="https://yuni2013.github.io/camera/" target="_blank" rel="noopener noreferrer" data-name="camera" aria-label="camera 게임 실행"><div class="card-top"><span class="number">GAME 02</span><span class="symbol">C</span></div><div><h2>Camera</h2><div class="status">게임 실행하기</div></div></a>
-      <a class="card" href="https://yuni2013.github.io/run/" target="_blank" rel="noopener noreferrer" data-name="run" aria-label="run 게임 실행"><div class="card-top"><span class="number">GAME 03</span><span class="symbol">R</span></div><div><h2>Run</h2><div class="status">게임 실행하기</div></div></a>
-      <a class="card" href="https://yuni2013.github.io/fire/" target="_blank" rel="noopener noreferrer" data-name="fire" aria-label="fire 게임 실행"><div class="card-top"><span class="number">GAME 04</span><span class="symbol">F</span></div><div><h2>Fire</h2><div class="status">게임 실행하기</div></div></a>
-      <a class="card" href="https://yuni2013.github.io/button/" target="_blank" rel="noopener noreferrer" data-name="button" aria-label="button 게임 실행"><div class="card-top"><span class="number">GAME 05</span><span class="symbol">B</span></div><div><h2>Button</h2><div class="status">게임 실행하기</div></div></a>
-      <a class="card" href="https://yuni2013.github.io/rogue/" target="_blank" rel="noopener noreferrer" data-name="rogue" aria-label="rogue 게임 실행"><div class="card-top"><span class="number">GAME 06</span><span class="symbol">R</span></div><div><h2>Rogue</h2><div class="status">게임 실행하기</div></div></a>
-      <a class="card" href="https://yuni2013.github.io/yacht/" target="_blank" rel="noopener noreferrer" data-name="yacht" aria-label="yacht 게임 실행"><div class="card-top"><span class="number">GAME 07</span><span class="symbol">Y</span></div><div><h2>Yacht</h2><div class="status">게임 실행하기</div></div></a>
-    </section>
-    <p class="empty" id="empty">검색 결과가 없습니다.</p>
-  </main>
-  <footer><div class="wrap">© PLAYHUB · A home for your games</div></footer>
+  </header>
+  <div class="layout">
+    <aside>
+      <p class="side-label">LIBRARY</p>
+      <nav class="side-nav" aria-label="게임 카테고리">
+        <button class="filter active" type="button" data-filter="all"><span class="ico">▦</span>전체 게임</button>
+        <button class="filter" type="button" data-filter="simulation"><span class="ico">◈</span>시뮬레이션</button>
+        <button class="filter" type="button" data-filter="action"><span class="ico">⚡</span>액션</button>
+        <button class="filter" type="button" data-filter="casual"><span class="ico">◇</span>캐주얼</button>
+      </nav>
+      <p class="side-label">PLAYHUB</p>
+      <div class="side-note"><strong>내 게임을 한곳에서</strong>PLAYHUB는 다양한 게임을 쉽고 빠르게 찾아 실행할 수 있는 게임 허브입니다.</div>
+    </aside>
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">WELCOME TO PLAYHUB</div>
+          <h1>플레이할 게임을<br>찾아보세요.</h1>
+          <p>다양한 게임을 한곳에서 만나고, 마음에 드는 게임을 바로 시작하세요.</p>
+          <a class="hero-link" href="#games">게임 둘러보기&nbsp; →</a>
+        </div>
+      </section>
+      <div class="section-head" id="games">
+        <div><h2>게임 라이브러리</h2><p>PLAYHUB에 등록된 게임을 확인해 보세요.</p></div>
+        <span class="game-count" id="count">7 GAMES</span>
+      </div>
+      <nav class="mobile-filters" aria-label="게임 카테고리">
+        <button class="filter active" type="button" data-filter="all">전체</button>
+        <button class="filter" type="button" data-filter="simulation">시뮬레이션</button>
+        <button class="filter" type="button" data-filter="action">액션</button>
+        <button class="filter" type="button" data-filter="casual">캐주얼</button>
+      </nav>
+      <section class="grid" id="game-grid" aria-label="게임 목록">
+        <a class="card" href="https://yuni2013.github.io/potato/" target="_blank" rel="noopener noreferrer" data-name="potato 감자" data-category="simulation">
+          <div class="card-top"><span class="game-icon">P</span><span class="game-no">GAME 01</span></div>
+          <div><h3>Potato</h3><p class="card-desc">감자를 재배하고 수확하는 게임</p></div>
+          <div class="card-bottom"><span class="category">시뮬레이션</span><span class="play">PLAY&nbsp; ↗</span></div>
+        </a>
+        <a class="card" href="https://yuni2013.github.io/camera/" target="_blank" rel="noopener noreferrer" data-name="camera 카메라" data-category="casual">
+          <div class="card-top"><span class="game-icon">C</span><span class="game-no">GAME 02</span></div>
+          <div><h3>Camera</h3><p class="card-desc">Camera 게임을 플레이해 보세요.</p></div>
+          <div class="card-bottom"><span class="category">캐주얼</span><span class="play">PLAY&nbsp; ↗</span></div>
+        </a>
+        <a class="card" href="https://yuni2013.github.io/run/" target="_blank" rel="noopener noreferrer" data-name="run 달리기" data-category="action">
+          <div class="card-top"><span class="game-icon">R</span><span class="game-no">GAME 03</span></div>
+          <div><h3>Run</h3><p class="card-desc">Run 게임을 플레이해 보세요.</p></div>
+          <div class="card-bottom"><span class="category">액션</span><span class="play">PLAY&nbsp; ↗</span></div>
+        </a>
+        <a class="card" href="https://yuni2013.github.io/fire/" target="_blank" rel="noopener noreferrer" data-name="fire" data-category="action">
+          <div class="card-top"><span class="game-icon">F</span><span class="game-no">GAME 04</span></div>
+          <div><h3>Fire</h3><p class="card-desc">Fire 게임을 플레이해 보세요.</p></div>
+          <div class="card-bottom"><span class="category">액션</span><span class="play">PLAY&nbsp; ↗</span></div>
+        </a>
+        <a class="card" href="https://yuni2013.github.io/button/" target="_blank" rel="noopener noreferrer" data-name="button 버튼" data-category="casual">
+          <div class="card-top"><span class="game-icon">B</span><span class="game-no">GAME 05</span></div>
+          <div><h3>Button</h3><p class="card-desc">Button 게임을 플레이해 보세요.</p></div>
+          <div class="card-bottom"><span class="category">캐주얼</span><span class="play">PLAY&nbsp; ↗</span></div>
+        </a>
+        <a class="card" href="https://yuni2013.github.io/rogue/" target="_blank" rel="noopener noreferrer" data-name="rogue" data-category="action">
+          <div class="card-top"><span class="game-icon">R</span><span class="game-no">GAME 06</span></div>
+          <div><h3>Rogue</h3><p class="card-desc">Rogue 게임을 플레이해 보세요.</p></div>
+          <div class="card-bottom"><span class="category">액션</span><span class="play">PLAY&nbsp; ↗</span></div>
+        </a>
+        <a class="card" href="https://yuni2013.github.io/yacht/" target="_blank" rel="noopener noreferrer" data-name="yacht 요트" data-category="casual">
+          <div class="card-top"><span class="game-icon">Y</span><span class="game-no">GAME 07</span></div>
+          <div><h3>Yacht</h3><p class="card-desc">Yacht 게임을 플레이해 보세요.</p></div>
+          <div class="card-bottom"><span class="category">캐주얼</span><span class="play">PLAY&nbsp; ↗</span></div>
+        </a>
+      </section>
+      <p class="empty" id="empty">조건에 맞는 게임이 없습니다.</p>
+      <footer id="about">© PLAYHUB · YOUR GAMES, ONE PLACE.</footer>
+    </main>
+  </div>
   <script>
     const search = document.getElementById('search');
     const cards = [...document.querySelectorAll('.card')];
+    const filters = [...document.querySelectorAll('.filter')];
     const count = document.getElementById('count');
     const empty = document.getElementById('empty');
-    search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
+    let activeFilter = 'all';
+    function updateGames() {
+      const query = search.value.trim().toLowerCase();
       let visible = 0;
       cards.forEach(card => {
-        const show = card.dataset.name.includes(q);
+        const matchesText = (card.dataset.name + ' ' + card.textContent).toLowerCase().includes(query);
+        const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const show = matchesText && matchesCategory;
         card.hidden = !show;
         if (show) visible++;
       });
-      count.textContent = visible + ' GAMES';
+      count.textContent = visible + ' / ' + cards.length + ' GAMES';
       empty.style.display = visible ? 'none' : 'block';
-    });
+    }
+    filters.forEach(button => button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+      filters.forEach(item => item.classList.toggle('active', item.dataset.filter === activeFilter));
+      updateGames();
+    }));
+    search.addEventListener('input', updateGames);
   </script>
 </body>
 </html>
