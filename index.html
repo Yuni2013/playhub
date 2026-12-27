@@ -41,6 +41,7 @@
     .game-count{color:#8190a5;font-size:12px;white-space:nowrap}
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
     .card{min-width:0;min-height:188px;padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#141e2c,#101722);display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,border-color .18s,background .18s}
+    .card[hidden]{display:none!important}
     .card:hover,.card:focus-visible{transform:translateY(-3px);border-color:#477bc4;background:linear-gradient(145deg,#1a2a40,#111b29);outline:none}
     .card-top{display:flex;justify-content:space-between;align-items:center}
     .game-no{color:#65758c;font-size:10px;font-weight:800;letter-spacing:.12em}
